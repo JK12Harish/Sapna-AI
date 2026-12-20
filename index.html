@@ -1,0 +1,1629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<base target="_top">
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>SAPNA AI</title>
+
+<style>
+
+:root {
+  --bg: #080f21;
+  --panel: #111d35;
+  --card: #182743;
+  --text: #f1f5f9;
+  --muted: #9aabc3;
+  --border: #30415e;
+  --accent: #38bdf8;
+  --purple: #8b5cf6;
+  --green: #25d366;
+  --input: #14223a;
+}
+
+body.light {
+  --bg: #eef4fc;
+  --panel: #ffffff;
+  --card: #e5edfa;
+  --text: #17233b;
+  --muted: #52617b;
+  --border: #ccd8e9;
+  --accent: #0369a1;
+  --input: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  transition: background .3s;
+}
+
+button, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.app {
+  min-height: 100vh;
+  max-width: 1500px;
+  margin: auto;
+}
+
+.header {
+  padding: 24px 16px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(
+    135deg, #07132b, #25256e, #164e63
+  );
+  border-bottom: 1px solid #38bdf8;
+}
+
+.avatar {
+  font-size: 42px;
+  height: 76px;
+  width: 76px;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#38bdf8,#8b5cf6);
+  box-shadow: 0 0 25px #38bdf866;
+}
+
+.brand {
+  font-size: clamp(36px, 8vw, 65px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin: 7px 0;
+  color: #e0f2fe;
+  text-shadow: 0 3px 0 #2563eb, 0 0 22px #38bdf8;
+}
+
+.subtitle {
+  color: #c4e4ff;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px;
+  font-size: 12px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #4ade80;
+}
+
+.clock {
+  font-family: monospace;
+  color: #67e8f9;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.date {
+  font-size: 12px;
+  margin-top: 4px;
+  color: #b6cbe7;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  transition: transform .2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.whatsapp {
+  background: #128c4b;
+  color: #fff;
+  border-color: #25d366;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+}
+
+.sidebar {
+  padding: 16px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar h3 {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.agent {
+  padding: 11px;
+  width: 100%;
+  margin-bottom: 7px;
+  color: var(--text);
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.agent.active {
+  background: linear-gradient(135deg,#2563eb,#6d28d9);
+  color: white;
+  border-color: #818cf8;
+}
+
+.language {
+  width: 100%;
+  padding: 10px;
+  color: var(--text);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.chat-section {
+  min-width: 0;
+}
+
+.chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-heading strong {
+  color: var(--accent);
+}
+
+.chat {
+  min-height: 330px;
+  height: 52vh;
+  overflow-y: auto;
+  padding: 18px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.message-icon {
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#2563eb,#8b5cf6);
+}
+
+.message-body {
+  max-width: 88%;
+  min-width: 0;
+}
+
+.bubble {
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 14px 16px;
+  border-radius: 4px 16px 16px 16px;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.user .bubble {
+  background: #1d4ed8;
+  color: #fff;
+  border-color: #2563eb;
+  border-radius: 16px 4px 16px 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.actions button {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--panel);
+  border-radius: 7px;
+  font-size: 11px;
+  padding: 6px 8px;
+}
+
+.composer {
+  background: var(--panel);
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+textarea {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 65px;
+  max-height: 180px;
+  resize: vertical;
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  outline: none;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+}
+
+.icon-btn {
+  min-width: 42px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 19px;
+}
+
+.send {
+  min-width: 70px;
+  height: 44px;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.input-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.attachment {
+  color: var(--accent);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  padding: 6px;
+}
+
+.note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 9px 0 0;
+  line-height: 1.5;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.suggestion {
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.loading {
+  color: var(--accent);
+  padding: 10px 20px;
+}
+
+.loading span {
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% {opacity:.4;}
+  50% {opacity:1;}
+}
+
+.footer {
+  text-align: center;
+  padding: 20px 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+
+.developer {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.designation {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.quote {
+  margin-top: 15px;
+  color: var(--accent);
+  font-style: italic;
+  font-size: 13px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e293b;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  z-index: 999;
+  max-width: 90%;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media(max-width: 720px) {
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    border-right: 0;
+    padding: 10px;
+  }
+
+  .agent-list {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .agent {
+    width: auto;
+    min-width: max-content;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .sidebar h3 {
+    margin: 6px 0;
+  }
+
+  .chat {
+    height: 45vh;
+    padding: 12px;
+  }
+
+  .message-body {
+    max-width: 86%;
+  }
+
+  .header {
+    padding: 16px 8px;
+  }
+
+  .avatar {
+    width: 55px;
+    height: 55px;
+    font-size: 30px;
+  }
+
+  .bubble {
+    font-size: 14px;
+  }
+
+  .btn {
+    font-size: 12px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+
+    <div class="avatar">🤖</div>
+
+    <div class="brand">SAPNA AI</div>
+
+    <div class="subtitle">
+      YOUR INTELLIGENT LEARNING COMPANION
+    </div>
+
+    <div class="status">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Connecting...</span>
+    </div>
+
+    <div class="clock" id="clock">00:00:00</div>
+
+    <div class="date" id="date"></div>
+
+  </header>
+
+  <nav class="toolbar">
+
+    <button class="btn" onclick="newChat()">
+      ＋ New Chat
+    </button>
+
+    <button class="btn whatsapp" onclick="shareApp()">
+      💬 Share on WhatsApp
+    </button>
+
+    <button class="btn" onclick="toggleTheme()">
+      ◐ Theme
+    </button>
+
+    <button class="btn" onclick="changeFont()">
+      Aa Font
+    </button>
+
+    <button class="btn" onclick="showFeedback()">
+      ⭐ Feedback
+    </button>
+
+    <button class="btn" onclick="stopVoice()">
+      🔇 Stop Voice
+    </button>
+
+  </nav>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+
+      <h3>SELECT AI ASSISTANT</h3>
+
+      <div id="agents" class="agent-list"></div>
+
+      <h3>SELECT LANGUAGE</h3>
+
+      <select id="language" class="language">
+
+        <option value="Auto">Automatic Detection</option>
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Urdu</option>
+        <option>Gojri</option>
+        <option>Pahari</option>
+        <option>Dogri</option>
+        <option>Kashmiri</option>
+        <option>Punjabi</option>
+
+      </select>
+
+      <p class="note">
+        Ask Anything<br>
+        Learn Anytime<br>
+        Grow Everywhere
+      </p>
+
+    </aside>
+
+    <main class="chat-section">
+
+      <div class="chat-heading">
+
+        <strong id="selectedAgent">
+          SAPNA · Auto
+        </strong>
+
+        <small id="groupLabel"></small>
+
+      </div>
+
+      <div id="chat"
+           class="chat"
+           role="log"
+           aria-live="polite"></div>
+
+      <div id="loading" class="loading hidden">
+        <span>✦ SAPNA is thinking...</span>
+      </div>
+
+      <div class="suggestions">
+
+        <button class="suggestion"
+          onclick="suggest('Explain NEP 2020 in simple language')">
+          NEP 2020
+        </button>
+
+        <button class="suggestion"
+          onclick="suggest('Suggest an innovative ATL robotics project')">
+          ATL Project
+        </button>
+
+        <button class="suggestion"
+          onclick="suggest('Teach me mathematics with an interesting activity')">
+          Mathematics
+        </button>
+
+        <button class="suggestion"
+          onclick="suggest('Help me improve my spoken English')">
+          Spoken English
+        </button>
+
+        <button class="suggestion"
+          onclick="suggest('Prepare a competency-based lesson plan')">
+          Lesson Plan
+        </button>
+
+      </div>
+
+      <section class="composer">
+
+        <div class="input-tools">
+
+          <button class="btn"
+                  onclick="document.getElementById('file').click()">
+            📎 Image / PDF
+          </button>
+
+          <button class="btn"
+                  onclick="regenerate()">
+            ↻ Regenerate
+          </button>
+
+          <button class="btn"
+                  onclick="stopGenerating()">
+            ■ Stop
+          </button>
+
+          <input type="file"
+                 id="file"
+                 accept="image/jpeg,image/png,image/webp,application/pdf"
+                 class="hidden">
+
+        </div>
+
+        <div class="attachment hidden"
+             id="attachmentBox">
+
+          <span id="fileName"></span>
+
+          <button class="btn" onclick="removeAttachment()">
+            Remove
+          </button>
+
+        </div>
+
+        <div class="input-row">
+
+          <textarea id="question"
+            maxlength="6000"
+            aria-label="Your question"
+            placeholder="Ask SAPNA anything..."></textarea>
+
+          <button class="icon-btn"
+                  aria-label="Voice input"
+                  onclick="startVoice()">
+            🎙
+          </button>
+
+          <button id="sendBtn"
+                  class="send"
+                  onclick="sendMessage()"
+                  disabled>
+            Send ➤
+          </button>
+
+        </div>
+
+        <p class="note">
+          AI-generated information may contain errors.
+          Verify important information independently.
+          Do not upload confidential or sensitive documents.
+          Questions and attachments are sent to the AI provider.
+        </p>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="footer">
+
+    <div class="designation">
+      DESIGNED AND DEVELOPED BY
+    </div>
+
+    <div class="developer">
+      HARISH KUMAR
+    </div>
+
+    <div class="designation">
+      Mathematics Teacher<br>
+      PM SHRI Government HSS Seri Khawaja<br>
+      Poonch, Jammu & Kashmir, India<br>
+      Empowering Education Through Artificial Intelligence
+    </div>
+
+    <div id="quote" class="quote"></div>
+
+  </footer>
+
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+
+/**************************************************
+ APPLICATION STATE
+**************************************************/
+
+let history = [];
+let currentAgent = "Auto";
+let appUrl = "";
+let busy = false;
+let ready = false;
+let attachment = null;
+let lastRequest = null;
+let requestId = 0;
+let fontSize = 15;
+let welcomeMessage = "";
+let toastTimer;
+
+const group = <?!= JSON.stringify(group).replace(/</g, '\\u003c') ?>;
+
+const icons = {
+  "Auto": "✨",
+  "General AI": "🤖",
+  "Maths Guru": "🧮",
+  "Science AI": "🔬",
+  "ATL Guru": "⚙️",
+  "DigiTeacher": "👨‍🏫",
+  "Education AI": "🎓",
+  "FLN Guru": "📚",
+  "English Coach": "🗣️",
+  "Career Guide": "🎯",
+  "Creative AI": "💡",
+  "Tech Assistant": "💻",
+  "Assessment AI": "📝"
+};
+
+const quotes = [
+  "Every question is the beginning of a discovery.",
+  "Education transforms curiosity into capability.",
+  "Think creatively. Learn continuously. Grow confidently.",
+  "The future belongs to lifelong learners.",
+  "Technology empowers education when guided by wisdom.",
+  "Knowledge grows when it is shared."
+];
+
+const $ = id => document.getElementById(id);
+
+
+/**************************************************
+ INITIALISE APPLICATION
+**************************************************/
+
+function initialise() {
+
+  $("groupLabel").textContent = group;
+
+  google.script.run
+
+    .withSuccessHandler(function(data) {
+
+      appUrl = data.url;
+      welcomeMessage = data.welcome;
+
+      renderAgents(data.agents);
+
+      addMessage("model", welcomeMessage, false);
+
+      $("statusText").textContent = "Ready to chat";
+
+      ready = true;
+
+      $("sendBtn").disabled = false;
+
+    })
+
+    .withFailureHandler(function() {
+
+      $("statusText").textContent = "Connection unavailable";
+      $("statusDot").style.background = "#ef4444";
+
+      addMessage(
+        "model",
+        "Unable to connect to SAPNA AI. Please reload the application.",
+        false
+      );
+
+    })
+
+    .getAppInfo(group);
+
+}
+
+function renderAgents(agents) {
+
+  $("agents").replaceChildren();
+
+  agents.forEach(function(agent) {
+
+    const button = document.createElement("button");
+
+    button.className = "agent";
+
+    button.textContent =
+      (icons[agent] || "✦") + " " + agent;
+
+    if (agent === currentAgent) {
+      button.classList.add("active");
+    }
+
+    button.onclick = function() {
+
+      currentAgent = agent;
+
+      $("selectedAgent").textContent =
+        "SAPNA · " + agent;
+
+      document.querySelectorAll(".agent")
+        .forEach(el => el.classList.remove("active"));
+
+      button.classList.add("active");
+
+    };
+
+    $("agents").appendChild(button);
+
+  });
+
+}
+
+
+/**************************************************
+ CHAT MESSAGE DISPLAY
+**************************************************/
+
+function addMessage(role, text, showActions = true) {
+
+  const message = document.createElement("div");
+
+  message.className =
+    "message " + (role === "user" ? "user" : "assistant");
+
+  const icon = document.createElement("div");
+
+  icon.className = "message-icon";
+
+  icon.textContent = role === "user" ? "👤" : "🤖";
+
+  const body = document.createElement("div");
+
+  body.className = "message-body";
+
+  const bubble = document.createElement("div");
+
+  bubble.className = "bubble";
+
+  bubble.style.fontSize = fontSize + "px";
+
+  // Display AI output safely as text.
+  bubble.textContent = text;
+
+  body.appendChild(bubble);
+
+  if (role === "model" && showActions) {
+
+    const actions = document.createElement("div");
+
+    actions.className = "actions";
+
+    const options = [
+      ["📋 Copy", () => copyText(text)],
+      ["🔊 Listen", () => speak(text)],
+      ["💬 WhatsApp", () => shareText(text)],
+      ["👍 Helpful", () => sendFeedback(5, "Helpful response")],
+      ["👎 Improve", () => sendFeedback(2, "Needs improvement")]
+    ];
+
+    options.forEach(function(item) {
+
+      const button = document.createElement("button");
+
+      button.textContent = item[0];
+
+      button.onclick = item[1];
+
+      actions.appendChild(button);
+
+    });
+
+    body.appendChild(actions);
+
+  }
+
+  message.appendChild(icon);
+  message.appendChild(body);
+
+  $("chat").appendChild(message);
+
+  scrollDown();
+
+}
+
+function scrollDown() {
+  $("chat").scrollTop = $("chat").scrollHeight;
+}
+
+
+/**************************************************
+ SEND QUESTION
+**************************************************/
+
+function sendMessage() {
+
+  if (busy || !ready) return;
+
+  const question = $("question").value.trim();
+
+  if (!question) {
+    showToast("Please enter a question.");
+    return;
+  }
+
+  const request = {
+
+    question: question,
+    agent: currentAgent,
+    language: $("language").value,
+    group: group,
+    history: history.slice(-12),
+    attachment: attachment
+
+  };
+
+  lastRequest = request;
+
+  addMessage(
+    "user",
+    question + (
+      attachment ? "\n📎 Attachment included" : ""
+    ),
+    false
+  );
+
+  $("question").value = "";
+
+  removeAttachment();
+
+  executeRequest(request);
+
+}
+
+function executeRequest(request) {
+
+  busy = true;
+
+  const id = ++requestId;
+
+  $("sendBtn").disabled = true;
+
+  $("loading").classList.remove("hidden");
+
+  $("statusText").textContent = "Generating response";
+
+  scrollDown();
+
+  google.script.run
+
+    .withSuccessHandler(function(result) {
+
+      if (id !== requestId) return;
+
+      finishRequest();
+
+      if (result.success) {
+
+        history = request.history.slice();
+
+        history.push({
+          role: "user",
+          text: request.question
+        });
+
+        history.push({
+          role: "model",
+          text: result.answer
+        });
+
+        history = history.slice(-12);
+
+        addMessage("model", result.answer);
+
+      } else {
+
+        addMessage(
+          "model",
+          "⚠ " + result.message,
+          false
+        );
+
+      }
+
+    })
+
+    .withFailureHandler(function() {
+
+      if (id !== requestId) return;
+
+      finishRequest();
+
+      addMessage(
+        "model",
+        "Connection error. Please check your internet connection and try again.",
+        false
+      );
+
+    })
+
+    .askSapna(request);
+
+}
+
+function finishRequest() {
+
+  busy = false;
+
+  $("sendBtn").disabled = !ready;
+
+  $("loading").classList.add("hidden");
+
+  $("statusText").textContent = "Ready to chat";
+
+  scrollDown();
+
+}
+
+function regenerate() {
+
+  if (busy || !ready) return;
+
+  if (!lastRequest) {
+
+    showToast("Ask a question first.");
+
+    return;
+
+  }
+
+  executeRequest(lastRequest);
+
+}
+
+function stopGenerating() {
+
+  if (!busy) return;
+
+  requestId++;
+
+  finishRequest();
+
+  showToast(
+    "Response hidden. The server request may still finish."
+  );
+
+}
+
+function newChat() {
+
+  requestId++;
+
+  history = [];
+
+  lastRequest = null;
+
+  removeAttachment();
+
+  $("chat").replaceChildren();
+
+  $("question").value = "";
+
+  stopVoice();
+
+  finishRequest();
+
+  addMessage(
+    "model",
+    welcomeMessage || "Namaste! How can I assist you today?",
+    false
+  );
+
+}
+
+function suggest(text) {
+
+  $("question").value = text;
+
+  $("question").focus();
+
+}
+
+
+/**************************************************
+ ATTACHMENT HANDLING
+**************************************************/
+
+$("file").addEventListener("change", function(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "application/pdf"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+
+    showToast("Please select a JPG, PNG, WebP or PDF.");
+
+    removeAttachment();
+
+    return;
+
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+
+    showToast("Maximum file size is 2 MB.");
+
+    removeAttachment();
+
+    return;
+
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+
+    attachment = {
+
+      mimeType: file.type,
+
+      data: String(reader.result).split(",")[1]
+
+    };
+
+    $("fileName").textContent = "📎 " + file.name;
+
+    $("attachmentBox").classList.remove("hidden");
+
+  };
+
+  reader.onerror = function() {
+
+    removeAttachment();
+
+    showToast("Unable to read this file.");
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+function removeAttachment() {
+
+  attachment = null;
+
+  $("file").value = "";
+
+  $("attachmentBox").classList.add("hidden");
+
+}
+
+
+/**************************************************
+ VOICE RECOGNITION
+**************************************************/
+
+function startVoice() {
+
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+
+    showToast(
+      "Voice input is unavailable in this browser. Try Chrome or type your question."
+    );
+
+    return;
+
+  }
+
+  const recognition = new Recognition();
+
+  const languages = {
+    "Hindi": "hi-IN",
+    "Urdu": "ur-PK",
+    "Punjabi": "pa-IN",
+    "English": "en-IN"
+  };
+
+  recognition.lang =
+    languages[$("language").value] || "en-IN";
+
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+
+    showToast("Listening... Please speak.");
+
+  };
+
+  recognition.onresult = function(event) {
+
+    $("question").value +=
+      event.results[0][0].transcript;
+
+  };
+
+  recognition.onerror = function() {
+
+    showToast(
+      "Microphone access unavailable. Try opening the app in Chrome."
+    );
+
+  };
+
+  try {
+
+    recognition.start();
+
+  } catch(error) {
+
+    showToast("Voice recognition could not start.");
+
+  }
+
+}
+
+
+/**************************************************
+ TEXT TO SPEECH
+**************************************************/
+
+function speak(text) {
+
+  if (!("speechSynthesis" in window)) {
+
+    showToast("Read-aloud is not supported.");
+
+    return;
+
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance =
+    new SpeechSynthesisUtterance(
+      text.replace(/[*#`]/g, "")
+    );
+
+  const languages = {
+
+    "Hindi": "hi-IN",
+    "Urdu": "ur-PK",
+    "Punjabi": "pa-IN",
+    "English": "en-IN"
+
+  };
+
+  utterance.lang =
+    languages[$("language").value] ||
+    (/[\u0900-\u097F]/.test(text)
+      ? "hi-IN"
+      : /[\u0600-\u06FF]/.test(text)
+        ? "ur-PK"
+        : "en-IN");
+
+  utterance.rate = 0.95;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const voice = voices.find(function(v) {
+
+    return v.lang === utterance.lang &&
+      /female|zira|heera|samantha/i.test(v.name);
+
+  });
+
+  if (voice) utterance.voice = voice;
+
+  window.speechSynthesis.speak(utterance);
+
+}
+
+function stopVoice() {
+
+  if ("speechSynthesis" in window) {
+
+    window.speechSynthesis.cancel();
+
+  }
+
+}
+
+
+/**************************************************
+ WHATSAPP SHARING
+**************************************************/
+
+function shareApp() {
+
+  if (!appUrl) {
+
+    showToast("Application link is not available yet.");
+
+    return;
+
+  }
+
+  const separator = appUrl.includes("?") ? "&" : "?";
+
+  const link = appUrl + separator +
+    "group=" + encodeURIComponent(group);
+
+  const message =
+
+    "🤖 SAPNA AI\n\n" +
+    "Your Intelligent Learning Companion\n\n" +
+    "Ask Anything • Learn Anytime • Grow Everywhere\n\n" +
+    "Mathematics | Science | STEM | ATL | Education | AI\n\n" +
+    "Open SAPNA AI:\n" + link + "\n\n" +
+    "Developed by Harish Kumar\n" +
+    "PM SHRI HSS Seri Khawaja, Poonch";
+
+  openWhatsApp(message);
+
+}
+
+function shareText(text) {
+
+  openWhatsApp(
+    "🤖 SAPNA AI Response\n\n" +
+    text + "\n\n" +
+    "Developed by Harish Kumar"
+  );
+
+}
+
+function openWhatsApp(text) {
+
+  const url =
+    "https://wa.me/?text=" + encodeURIComponent(text);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.target = "_blank";
+
+  link.rel = "noopener noreferrer";
+
+  link.click();
+
+}
+
+
+/**************************************************
+ COPY RESPONSE
+**************************************************/
+
+async function copyText(text) {
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    showToast("Response copied.");
+
+  } catch (error) {
+
+    window.prompt("Copy this response:", text);
+
+  }
+
+}
+
+
+/**************************************************
+ FEEDBACK
+**************************************************/
+
+function showFeedback() {
+
+  const value = window.prompt(
+    "Rate SAPNA AI from 1 to 5:"
+  );
+
+  if (value === null) return;
+
+  const rating = Number(value);
+
+  if (!Number.isInteger(rating) ||
+      rating < 1 || rating > 5) {
+
+    showToast("Please enter a rating from 1 to 5.");
+
+    return;
+
+  }
+
+  const comments =
+    window.prompt("Suggestions or feedback:") || "";
+
+  sendFeedback(rating, comments);
+
+}
+
+function sendFeedback(rating, comments) {
+
+  google.script.run
+
+    .withSuccessHandler(function(result) {
+
+      showToast(result.success
+        ? "Thank you for your feedback!"
+        : "Feedback unavailable. Please try again later.");
+
+    })
+
+    .withFailureHandler(function() {
+
+      showToast("Unable to save feedback.");
+
+    })
+
+    .submitFeedback({
+
+      agent: currentAgent,
+      rating: rating,
+      comments: comments
+
+    });
+
+}
+
+
+/**************************************************
+ THEME AND FONT SIZE
+**************************************************/
+
+function toggleTheme() {
+
+  document.body.classList.toggle("light");
+
+}
+
+function changeFont() {
+
+  fontSize = fontSize >= 21 ? 14 : fontSize + 2;
+
+  document.querySelectorAll(".bubble")
+    .forEach(function(bubble) {
+
+      bubble.style.fontSize = fontSize + "px";
+
+    });
+
+}
+
+
+/**************************************************
+ DIGITAL CLOCK
+**************************************************/
+
+function updateClock() {
+
+  const now = new Date();
+
+  $("clock").textContent =
+    now.toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour12: true
+    });
+
+  $("date").textContent =
+    now.toLocaleDateString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
+
+/**************************************************
+ MOTIVATIONAL QUOTES
+**************************************************/
+
+let quoteIndex = 0;
+
+function updateQuote() {
+
+  $("quote").textContent = quotes[quoteIndex];
+
+  quoteIndex = (quoteIndex + 1) % quotes.length;
+
+}
+
+updateQuote();
+
+setInterval(updateQuote, 6000);
+
+
+/**************************************************
+ NOTIFICATIONS
+**************************************************/
+
+function showToast(message) {
+
+  $("toast").textContent = message;
+
+  $("toast").classList.remove("hidden");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(function() {
+
+    $("toast").classList.add("hidden");
+
+  }, 3500);
+
+}
+
+
+/**************************************************
+ KEYBOARD CONTROLS
+**************************************************/
+
+$("question").addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter" &&
+      !event.shiftKey &&
+      !event.isComposing) {
+
+    event.preventDefault();
+
+    sendMessage();
+
+  }
+
+});
+
+initialise();
+
+</script>
+
+</body>
+</html>
+<div class="permissions-panel">
+
+  <button onclick="enableMicrophone()">
+    🎙️ Enable Microphone
+  </button>
+
+  <button onclick="enableCamera()">
+    📷 Enable Camera
+  </button>
+
+  <button onclick="stopMedia()">
+    ⏹ Stop Camera and Mic
+  </button>
+
+  <p id="permissionStatus">
+    Camera and microphone are inactive.
+  </p>
+
+  <video
+    id="cameraPreview"
+    autoplay
+    playsinline
+    muted>
+  </video>
+
+</div>
