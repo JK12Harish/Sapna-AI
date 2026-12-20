@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAPNA AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f4f9;
+    text-align: center;
+    color: #172554;
+}
+.flag {
+    height: 12px;
+    background: linear-gradient(to right,
+        #ff9933 33.33%,
+        white 33.33% 66.66%,
+        #138808 66.66%);
+}
+header {
+    background: #0b2451;
+    color: white;
+    padding: 24px;
+}
+main {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 20px;
+}
+video {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16/9;
+    background: #111827;
+    border-radius: 16px;
+    object-fit: contain;
+}
+button {
+    background: #087d49;
+    color: white;
+    border: 0;
+    padding: 14px 20px;
+    margin: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.stop { background: #b91c1c; }
+#status { padding: 15px; }
+footer {
+    background: #0b2451;
+    color: white;
+    padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="flag"></div>
+
+<header>
+    <h1>SAPNA AI</h1>
+    <p>Smart Educational AI Assistant</p>
+</header>
+
+<main>
+    <h2>Camera & Microphone Testing</h2>
+
+    <video id="video" autoplay playsinline muted></video>
+
+    <p>
+        <button onclick="startMedia(true, false)">
+            Start Camera
+        </button>
+
+        <button onclick="startMedia(false, true)">
+            Start Microphone
+        </button>
+
+        <button onclick="startMedia(true, true)">
+            Start Both
+        </button>
+
+        <button class="stop" onclick="stopMedia()">
+            Stop
+        </button>
+    </p>
+
+    <div id="status">Ready to connect</div>
+</main>
+
+<footer>
+    Developed by Harish Kumar Sharma
+    <br>
+    Mathematics Teacher
+    <br>
+    PM SHRI HSS Seri Khawaja, Poonch
+</footer>
+
+<script>
+let stream = null;
+
+async function startMedia(video, audio) {
+    stopMedia();
+
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: video,
+            audio: audio
+        });
+
+        if (video) {
+            document.getElementById("video").srcObject = stream;
+        }
+
+        document.getElementById("status").textContent =
+            "Permission granted. " +
+            (video ? "Camera connected. " : "") +
+            (audio ? "Microphone connected." : "");
+
+    } catch (error) {
+        document.getElementById("status").textContent =
+            "Error: " + error.message;
+    }
+}
+
+function stopMedia() {
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+    }
+
+    document.getElementById("video").srcObject = null;
+
+    document.getElementById("status").textContent =
+        "Camera and microphone stopped.";
+}
+
+window.addEventListener("pagehide", stopMedia);
+</script>
+
+</body>
+</html>
